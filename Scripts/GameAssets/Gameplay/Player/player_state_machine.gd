@@ -7,6 +7,7 @@ const SectionTypes = SongSection.Types
 @onready var player: Player = $".."
 @onready var sprite: AnimatedSprite2D = $"../PlayerSprite"
 @onready var debugDisplay: Label = $"../DebugStateDisplay"
+@onready var physics: Node = $"../PlayerPhysics"
 
 enum States
 {
@@ -19,8 +20,11 @@ enum States
 	HURT, MISS, DEAD
 }
 
+#Block setting a new state on physics_process
+var blockedStates:Array[States] = [States.HURT, States.DEAD, States.TRANSITION]
 #States that can trigger, even if the curState was already defined
 var forcedStates:Array[States] = [States.NOHIT, States.HITNORMAL, States.MISS]
+
 var curState:States = States.IDLEWALK:
 	set(value):
 		if curState == value and !forcedStates.has(curState):
@@ -39,7 +43,7 @@ func setState(state:States):
 	curState = state
 
 func _physics_process(_delta: float) -> void:
-	if curState == States.HURT or curState == States.DEAD:
+	if blockedStates.has(curState):
 		displayDebugState()
 		return
 	
@@ -70,8 +74,8 @@ func processGroundStates():
 		States.LAND: return
 	
 	#Check velocity
-	if player.velocity.x == 0.0: curState = States.IDLEWALK
-	elif player.velocity.x < 0.0: curState = States.STOP
+	if physics.moveDirection.x == 0.0: curState = States.IDLEWALK
+	elif physics.moveDirection.x < 0.0: curState = States.STOP
 	else: curState = States.RUN
 
 func processAerialStates():
@@ -81,7 +85,11 @@ func processAerialStates():
 #SIGNALS
 func _on_player_sprite_animation_finished() -> void:
 	match curState:
-		States.LAND, States.HURT: 
+		States.LAND:
+			if physics.moveDirection.x > 0.0: curState = States.RUN
+			elif physics.moveDirection.x < 0.0: curState = States.STOP
+			else: curState = States.IDLEWALK
+		States.HURT: 
 			curState = States.IDLEWALK
 		States.HITNORMAL, States.HITHOLD, States.NOHIT, States.MISS:
 			curState = States.FALL

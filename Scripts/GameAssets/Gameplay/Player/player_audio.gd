@@ -1,6 +1,7 @@
 extends Node
 
 const SectionTypes = SongSection.Types
+const PlayerStates = PlayerStateMachine.States 
 
 #Dependencies
 @onready var player: Player = $".."
@@ -12,53 +13,17 @@ const SectionTypes = SongSection.Types
 @onready var runSound: AudioStreamPlayer = $Run
 @onready var hurtSound: AudioStreamPlayer = $Hurt
 
-var jumpedSndPlayed = false
-
-func _on_player_sprite_animation_changed() -> void:
-	playSfx()
-
-func playSfx():
-	if sprite == null: return
-	
-	var stopAnim = sprite.animation != "Hold" and sprite.animation != "deathSlide"
-	if stopAnim and stopSound.playing:
-		stopSound.stop()
-	
-	if sprite.animation != "Run" and runSound.playing:
-		runSound.stop()
-	
-	if sprite.animation != "jump":
-		jumpedSndPlayed = false
-	
-	if player.curSection == SectionTypes.RUNNER:
+#PLAY AUDIO
+func playStopSound(playerStopping:bool):
+	if !playerStopping:
+		if stopSound.playing: stopSound.stop()
 		return
 	
-	match sprite.animation:
-		"jump": playJumpSound()
-		"Hold": playHoldSound()
-		"Run": playRunSound()
-		"deathSlide": playHoldSound()
-
-func playRunSound():
-	if runSound.playing:
-		return
-	
-	runSound.play()
+	if !stopSound.playing: stopSound.play()
 
 func playJumpSound():
-	if jumpedSndPlayed:
-		return
-	
 	noHitAndJumpSound.pitch_scale = 1.2
 	noHitAndJumpSound.play()
-	
-	jumpedSndPlayed = true
-
-func playHoldSound():
-	if stopSound.playing:
-		return
-	
-	stopSound.play()
 
 func playHurtSound():
 	hurtSound.pitch_scale = randf_range(0.8, 1.2)
@@ -67,3 +32,28 @@ func playHurtSound():
 func playNoHitSound(lane):
 	noHitAndJumpSound.pitch_scale = 1.2 if lane == 0 else 1.0
 	noHitAndJumpSound.play()
+
+#AUDIO TRIGGERED BY A CHANGE IN THE PLAYERSTATE
+func _on_player_state_machine_state_changed(newState: PlayerStates) -> void:
+	playStopSound(newState == PlayerStates.STOP)
+	
+	match newState:
+		PlayerStates.JUMP: playJumpSound()
+		PlayerStates.LAND: runSound.play()
+
+#AUDIO TRIGGERED IN SPECIFIC ANIMATIONS
+func _on_player_sprite_animation_changed() -> void:
+	if sprite == null: return
+	
+	playStopSound(sprite.animation == "deathSlide")
+
+#AUDIO TRIGGERED IN SPECIFIC FRAMES (RUN ANIMATION ONLY)
+func _on_player_sprite_frame_changed() -> void:
+	if sprite == null: return
+	
+	match sprite.animation:
+		"Run":
+			var runFrames = sprite.frame == 2 or sprite.frame == 5
+			if runFrames: runSound.play()
+		"landRun":
+			if sprite.frame == 3: runSound.play()

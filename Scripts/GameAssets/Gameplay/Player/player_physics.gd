@@ -36,7 +36,7 @@ var deathSlid = false
 func _physics_process(delta):
 	applyGravity(delta)
 	
-	if stateMachine.curState == PlayerStates.DEAD: #Change this if to account the state
+	if stateMachine.curState == PlayerStates.DEAD:
 		deathPhysics(delta)
 		return
 	
@@ -53,7 +53,10 @@ func processPlayerMovement(delta):
 #INPUT
 func _input(event: InputEvent) -> void:
 	#Block input if not on runner section
-	if player.curSection != SectionTypes.RUNNER: return
+	if player.curSection != SectionTypes.RUNNER or stateMachine.curState == PlayerStates.DEAD:
+		moveDirection = Vector2.ZERO
+		jumpBufferTimer = 0.0
+		return
 	
 	getMovementInputs()
 	getJumpInputs(event)
@@ -112,10 +115,8 @@ func playerKilled():
 	deathSlid = false
 
 func deathPhysics(delta):
-	if player.is_on_floor() and deathJumped:
-		deathSlide(delta)
-	elif !deathJumped:
-		deathJump()
+	if deathJumped: deathSlide(delta)
+	else: deathJump()
 
 func deathJump():
 	player.velocity = Vector2.ZERO
@@ -125,7 +126,7 @@ func deathJump():
 		deathJumped = true
 
 func deathSlide(delta):
-	if deathSlid:
+	if deathSlid or !player.is_on_floor():
 		return
 	
 	animComponent.resetDeadRotateTween()

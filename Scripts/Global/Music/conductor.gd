@@ -2,6 +2,8 @@ extends Node
 
 class_name Conductor
 
+@onready var song: AudioStreamPlayer = $Song
+
 var bpm = 120
 
 var crochet = (60.0 / bpm)
@@ -33,15 +35,15 @@ func playSong(restart):
 	curStep = floor((songPos) / stepCrochet)
 	curBeat = floor(curStep/4)
 	
-	$Song.play()
+	song.play()
 	startTime = Time.get_ticks_msec()/1000.0
-	if !restart and floor(songPos) < floor($Song.stream.get_length()):
-		$Song.seek(songPos)
+	if !restart and floor(songPos) < floor(song.stream.get_length()):
+		song.seek(songPos)
 		startTime -= songPos
 
 func pauseSong():
-	if $Song.playing:
-		$Song.stop()
+	if song.playing:
+		song.stop()
 
 func setBpm(newBpm):
 	bpm = newBpm
@@ -51,29 +53,29 @@ func setBpm(newBpm):
 func setSong(path, fileLoaded = true):
 	if fileLoaded:
 		var filePath = FileSystem.getAudioFile(path)
-		$Song.stream = load(filePath)
+		song.stream = load(filePath)
 	else:	
-		$Song.stream = Audio.getAudio(path)
+		song.stream = Audio.getAudio(path)
 	
-	songLength = $Song.stream.get_length()
+	songLength = song.stream.get_length()
 
 #Change name later
 func NewSetSong(bytes:PackedByteArray):
 	var newStream:AudioStreamMP3 = AudioStreamMP3.new()
 	newStream.data = bytes
 	
-	$Song.stream = newStream
-	songLength = $Song.stream.get_length()
+	song.stream = newStream
+	songLength = song.stream.get_length()
 
 func _physics_process(_delta):
-	if $Song.playing:
+	if song.playing:
 		var timeNow = Time.get_ticks_msec() / 1000.0
 		var clockTime = timeNow - startTime
 		
 		if OS.has_feature("web"):
 			songPos = clockTime - offset
 		else:
-			var songTime = $Song.get_playback_position() + AudioServer.get_time_since_last_mix()
+			var songTime = song.get_playback_position() + AudioServer.get_time_since_last_mix()
 			songTime -= AudioServer.get_output_latency()
 			songPos = (float)((songTime) - offset)
 		

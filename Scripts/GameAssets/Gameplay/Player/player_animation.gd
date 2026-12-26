@@ -8,6 +8,7 @@ const SectionTypes = SongSection.Types
 @onready var sprite: AnimatedSprite2D = $"../PlayerSprite"
 @onready var afterImageSpawner: AfterImageSpawner = $"../AfterImageSpawner"
 @onready var stateMachine: PlayerStateMachine = $"../PlayerStateMachine"
+@onready var physics: Node = $"../PlayerPhysics"
 
 #Transition between runner and rhythm sections
 var initPos:Vector2 #Player start position, go to this position when runner section is over
@@ -18,7 +19,7 @@ var rythmMovementTween:Tween
 
 var missAnimations = []
 var hitAnimations = []
-var lastHitOrMissIndex := -1
+var lastAnimIndex := -1
 
 #gameOver
 var deadRotateTween:Tween
@@ -39,42 +40,43 @@ func setupAnimations():
 
 ##RUNNER/RHYTHM TRANSITION
 func runnerRhythmTransition():
-	var rhythmAndUndead = (player.curSection == SectionTypes.RHYTHM and
-	stateMachine.curState != stateMachine.States.DEAD)
+	if player.curSection != SectionTypes.RHYTHM or player.global_position == initPos:
+		if player.is_on_floor(): stateMachine.setState(PlayerStates.IDLEWALK)
+		else: stateMachine.setState(PlayerStates.FALL)
+		
+		return
 	
-	if player.global_position != initPos and rhythmAndUndead:
-		runninTransitionTween = create_tween()
-		runninTransitionTween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-		runninTransitionTween.tween_property(player, "global_position", initPos, 0.5)
+	runninTransitionTween = create_tween()
+	runninTransitionTween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	runninTransitionTween.tween_property(player, "global_position", initPos, 0.5)
+	
+	#Animate While tweening
+	if player.is_on_floor():
+		if player.global_position.x >= initPos.x: sprite.play("Stop")
+		elif player.global_position.x < initPos.x: sprite.play("Run")
 		
-		#Animate While tweening
-		if player.is_on_floor():
-			if player.global_position.x >= initPos.x:
-				sprite.play("Hold")
-			elif player.global_position.x < initPos.x:
-				sprite.play("Run")
-			
-		else: sprite.play("transitionToRhythm")
-		
-		afterImageSpawner.setActive(true)
-		
-		await runninTransitionTween.finished
-		
-		afterImageSpawner.setActive(false)
-		stateMachine.setState(PlayerStates.LAND)
+	else: sprite.play("transitionToRhythm")
+	
+	afterImageSpawner.setActive(true)
+	
+	await runninTransitionTween.finished
+	
+	afterImageSpawner.setActive(false)
+	stateMachine.setState(PlayerStates.LAND)
 
-##PLAYER ANIMATIONS
+##START PLAYER ANIMATIONS
 func _on_player_state_machine_state_changed(newState: PlayerStates) -> void:
 	startAnimation(newState)
+
 func startAnimation(newState: PlayerStates):
 	match newState:
 		PlayerStates.IDLEWALK: sprite.play("Walk")
 		PlayerStates.RUN: sprite.play("Run")
-		PlayerStates.STOP: sprite.play("Hold")
+		PlayerStates.STOP: sprite.play("Stop")
 		
 		PlayerStates.JUMP: sprite.play("jump")
 		PlayerStates.FALL: sprite.play("fall")
-		PlayerStates.LAND: sprite.play("land")
+		#Landing gets treated in process
 		
 		PlayerStates.NOHIT:
 			playNoHitAnim(player.curHitPress)
@@ -91,6 +93,34 @@ func startAnimation(newState: PlayerStates):
 		PlayerStates.HURT: sprite.play("Hurt")
 		PlayerStates.MISS: playMissAnimation()
 		PlayerStates.DEAD: playerKilled()
+
+##ANIMATIONS PROCESSED EVERY FRAME
+func _physics_process(delta: float) -> void:
+	match stateMachine.curState:
+		PlayerStates.LAND: processLandingAnim()
+
+##PLAYER LAND ANIMATIONS
+func processLandingAnim():
+	var curAnimation = sprite.animation
+	var curFrame = sprite.frame
+	var curFrameProgress = sprite.frame_progress
+	
+	var desiredAnimation = "landWalk"
+	if physics.moveDirection.x > 0.0: desiredAnimation = "landRun"
+	elif physics.moveDirection.x < 0.0: desiredAnimation = "landStop"
+	
+	#If first time, play the animtion
+	if !curAnimation.begins_with("land"):
+		sprite.play(desiredAnimation)
+		return
+	
+	#Transition to other animation
+	if desiredAnimation != curAnimation:
+		var maxAnimFrames = sprite.sprite_frames.get_frame_count(desiredAnimation) - 1
+		var desiredFrame = min(curFrame, maxAnimFrames)
+		
+		sprite.play(desiredAnimation)
+		sprite.set_frame_and_progress(desiredFrame, curFrameProgress)
 
 ##PLAYER HIT/NOHIT ANIMATIONS
 func playNoHitAnim(note):
@@ -117,19 +147,10 @@ func playNormalHitAnim(note):
 	if sprite.animation == "AttackHold":
 		sprite.play("Attack01")
 	else:
-		sprite.play(getRandomHitOrMissAnimation())
+		sprite.play(getRandomAnimation(hitAnimations))
 
 func playHoldHitAnim():
 	sprite.play("AttackHold")
-
-func movePlayerToStrumPos(note, strumLine):
-	var strumPos = strumLine.get_child(note).global_position
-	
-	rythmMovementTween = create_tween()
-	rythmMovementTween.set_ease(Tween.EASE_OUT)
-	rythmMovementTween.set_trans(Tween.TRANS_BACK)
-
-	rythmMovementTween.tween_property(player, "global_position:y", strumPos.y, 0.1)
 
 ##PLAYER MISS ANIMATIONS
 func playMissAnimation():
@@ -138,7 +159,7 @@ func playMissAnimation():
 	
 	var animationToPlay = "Miss01"
 	if sprite.animation != "AttackHold":
-		animationToPlay = getRandomHitOrMissAnimation("Miss")
+		animationToPlay = getRandomAnimation(missAnimations)
 	
 	sprite.play(animationToPlay)
 
@@ -158,14 +179,24 @@ func playDeathSlideAnimation():
 func playDeathFallAnimation():
 	sprite.play("deathFall")
 
-func getRandomHitOrMissAnimation(animType: String = "Hit") -> String:
-	var curAnimations = hitAnimations if animType == "Hit" else missAnimations
-	var count = curAnimations.size()
+#MOVE PLAYER ON HIT/NOHIT
+func movePlayerToStrumPos(note, strumLine):
+	var strumPos = strumLine.get_child(note).global_position
+	
+	rythmMovementTween = create_tween()
+	rythmMovementTween.set_ease(Tween.EASE_OUT)
+	rythmMovementTween.set_trans(Tween.TRANS_BACK)
+
+	rythmMovementTween.tween_property(player, "global_position:y", strumPos.y, 0.1)
+
+#GET RANDOM HIT/MISS ANIMATION
+func getRandomAnimation(animationArray:Array):
+	var count = animationArray.size()
 
 	var index = randi_range(0, count - 2)
 
-	if index >= lastHitOrMissIndex:
+	if index >= lastAnimIndex:
 		index += 1
 
-	lastHitOrMissIndex = index
-	return curAnimations[index]
+	lastAnimIndex = index
+	return animationArray[index]

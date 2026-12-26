@@ -76,8 +76,9 @@ elementControl = NodePath("../ElementControl")
 script = ExtResource("10_kex2i")
 gameplay = NodePath("..")
 
-[node name="player" parent="." instance=ExtResource("2_qsmea")]
+[node name="player" parent="." node_paths=PackedStringArray("conductor") instance=ExtResource("2_qsmea")]
 position = Vector2(134.96, 630)
+conductor = NodePath("../Conductor")
 
 [node name="UIGrp" type="Control" parent="."]
 layout_mode = 3

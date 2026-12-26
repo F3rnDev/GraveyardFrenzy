@@ -68,6 +68,7 @@ position = Vector2(0, -20)
 scale = Vector2(5, 5)
 sprite_frames = ExtResource("3_spgfq")
 animation = &"Walk"
+frame_progress = 0.31936
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4.0625)
@@ -134,8 +135,10 @@ text = "State Test"
 
 [connection signal="stateChanged" from="PlayerStateMachine" to="." method="_on_player_state_machine_state_changed"]
 [connection signal="stateChanged" from="PlayerStateMachine" to="PlayerAnimation" method="_on_player_state_machine_state_changed"]
+[connection signal="stateChanged" from="PlayerStateMachine" to="Audio" method="_on_player_state_machine_state_changed"]
 [connection signal="animation_changed" from="PlayerSprite" to="Audio" method="_on_player_sprite_animation_changed"]
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine" method="_on_player_sprite_animation_finished"]
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerAnimation" method="_on_player_sprite_animation_finished"]
+[connection signal="frame_changed" from="PlayerSprite" to="Audio" method="_on_player_sprite_frame_changed"]
 [connection signal="timeout" from="FlashTimer" to="." method="_on_flash_timer_timeout"]
 [connection signal="timeout" from="Health/HealthFlash" to="Health" method="_on_health_flash_timeout"]

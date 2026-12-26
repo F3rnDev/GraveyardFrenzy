@@ -16,7 +16,7 @@ class_name Player
 @onready var debugDisplay:Label = $DebugStateDisplay
 
 #Trying to figure out how to sync animations to the rhythm
-#@export var conductor:Conductor
+@export var conductor:Conductor
 const PlayerStates = PlayerStateMachine.States
 const SectionTypes = SongSection.Types
 
