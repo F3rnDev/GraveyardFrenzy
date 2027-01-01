@@ -18,8 +18,9 @@ class_name GameplayScene
 @onready var elementInput: Node2D = $ElementGrp/ElementInput
 @onready var noteStrum: Node2D = $ElementGrp/NoteStrum
 
-#EventTrigger
+#EventTriggers
 @onready var eventTrigger: Node = $EventTrigger
+@onready var countdownControl: Node = $CountdownControl
 
 #UI
 @onready var gameplayUI = $UIGrp
@@ -69,14 +70,18 @@ var project:SongProject
 var curDiff:String = "normal"
 
 var curSection:SongSection.Types = SongSection.Types.RHYTHM
-var isRunnerSection = false
 var songOver = false
+var songStarted = false
 
 #Calculate Acc
 var curAccuracy = 0
 var notesHit = 0
 var totalNotesPlayed = 0
 var noteCombo = 0
+
+#Calculate Hurt Acc
+var runnerMedals:Array[bool] = []
+var activeRunnerMedalId:int = -1
 
 #DiscordRPC
 func setRPCInfo(songStr):
@@ -101,7 +106,6 @@ func _ready() -> void:
 	get_tree().set_debug_collisions_hint(physicsCollDebug)
 	
 	flashScreen(false)
-	
 	pauseMenu.canPause = true
 	
 	setDebug(false)
@@ -114,17 +118,29 @@ func loadSong():
 	conductor.NewSetSong(project.commonAudio)
 	conductor.setBpm(project.data.baseBpm)
 	
-	#Make a countdown here :D
-	#Idea is to create a timer and set its wait time do conductor.crochet
-	#For every timer.timeout decrease the countdown var (give a 3, 2, 1, GO)
-	conductor.playSong(false) 
+	#Give it a bit first before starting
+	await get_tree().create_timer(1,0).timeout
+	
+	startCountdown()
+
+func startCountdown():
+	#Await game to process before starting countdown
+	await get_tree().process_frame
 	
 	#Set UI
 	progressBar.setSongTime(conductor.songLength)
 	
+	#Set ChartObjects
 	elementSpawner.setChartToRender(project.charts[curDiff])
 	eventTrigger.setEventsToTrigger(project.charts[curDiff])
+	
+	countdownControl.setCountdown(true)
 
+func startSong():
+	conductor.songPos = 0
+	conductor.playSong(false)
+	
+	songStarted = true
 #END
 
 #PHYSICS
@@ -132,7 +148,7 @@ func _physics_process(_delta):
 	if project == null:
 		return
 	
-	if conductor.songLeft < 1 and !conductorSong.playing and !songOver:
+	if conductor.songLeft < 1 and !conductorSong.playing and !songOver and songStarted:
 		endSong()
 #END
 
@@ -141,11 +157,14 @@ func changeScene(scenePath):
 	if SceneManager.instance != null:
 		SceneManager.instance.switchScene(scenePath)
 	else:
-		print("Error changing scene: Scene Manager is not present")
+		print("Scene Manager is not present, no transition")
+		get_tree().change_scene_to_file(scenePath)
 #END
 
 #Change Section Type
 func setSection(section:SongSection.Types):
+	if curSection == section: return
+	
 	curSection = section
 	
 	match curSection:
@@ -155,11 +174,13 @@ func setSection(section:SongSection.Types):
 		SongSection.Types.RUNNER:
 			var tween = create_tween()
 			tween.tween_property(noteStrum, "modulate:a", 0, 0.2)
+			
+			#Create new runner medal
+			runnerMedals.append(true)
+			activeRunnerMedalId += 1
 	
 	player.setSection(section)
-	#Change This later
-	isRunnerSection = curSection == SongSection.Types.RUNNER
-	comboCounter.setRunnerSection(isRunnerSection)
+	comboCounter.setSection(section)
 
 #Input
 func _input(event):
@@ -186,7 +207,7 @@ func debugInput(event):
 #Animations and UI Stuff
 #DO THIS ON THE PLAYER ITSELF :D STOOOOOP NOOOOOOOO OOOOOH MYYYY GOOOOD
 func playerInputAnimation(curPressed):
-	if curPressed != -1 and !isRunnerSection:
+	if curPressed != -1 and curSection == SongSection.Types.RHYTHM:
 		player.setNoHitAnim(curPressed, noteStrum)
 
 #Note Actions
@@ -352,6 +373,12 @@ func _on_player_hurt() -> void:
 	
 	if player.health <= 0:
 		gameOver()
+	
+	#Reset Runner medal
+	if curSection != SongSection.Types.RUNNER: return
+	
+	runnerMedals[activeRunnerMedalId] = false
+	comboCounter.disableRunnerIcon()
 
 func flashScreen(hurt:bool):
 	if hurt:
@@ -412,13 +439,11 @@ func gameOver():
 	gameOverScreen.visible = true
 #END
 
-#Pause music when pausing game
-func _on_pause_menu_pause() -> void:
-	if !songOver:
-		conductor.playSong(false)
-
 func _on_conductor_beat_hit(_position: Variant) -> void:
 	progressBar.playBob()
 	progressBar.updateSongTime(conductor.songPos)
 	
 	comboCounter.playBop()
+
+func _on_countdown_control_finished_countdown(startSong: bool) -> void:
+	if startSong: startSong()

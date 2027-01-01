@@ -11,6 +11,7 @@ const SectionTypes = SongSection.Types
 
 enum States
 {
+	START,
 	#Basic movement
 	IDLEWALK, RUN, STOP, 
 	JUMP, FALL, LAND, TRANSITION,
@@ -21,11 +22,11 @@ enum States
 }
 
 #Block setting a new state on physics_process
-var blockedStates:Array[States] = [States.HURT, States.DEAD, States.TRANSITION]
+var blockedStates:Array[States] = [States.HURT, States.DEAD, States.TRANSITION, States.START]
 #States that can trigger, even if the curState was already defined
 var forcedStates:Array[States] = [States.NOHIT, States.HITNORMAL, States.MISS]
 
-var curState:States = States.IDLEWALK:
+var curState:States = States.START:
 	set(value):
 		if curState == value and !forcedStates.has(curState):
 			return
@@ -93,3 +94,6 @@ func _on_player_sprite_animation_finished() -> void:
 			curState = States.IDLEWALK
 		States.HITNORMAL, States.HITHOLD, States.NOHIT, States.MISS:
 			curState = States.FALL
+		States.START:
+			if sprite.animation == "startSet":
+				curState = States.LAND

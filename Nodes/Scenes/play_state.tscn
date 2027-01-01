@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://btbkur778pbwy"]
+[gd_scene load_steps=31 format=3 uid="uid://btbkur778pbwy"]
 
 [ext_resource type="Script" uid="uid://dlw6ij2f3j5av" path="res://Scripts/Scenes/play_song_state.gd" id="1_rvoja"]
 [ext_resource type="PackedScene" uid="uid://byb7jid55qn1n" path="res://Nodes/Global/conductor.tscn" id="2_57ly5"]
@@ -17,9 +17,14 @@
 [ext_resource type="Texture2D" uid="uid://uvtvbjc45uhp" path="res://Assets/Images/UI Images/borderTest.png" id="9_iwlib"]
 [ext_resource type="Script" uid="uid://ds02boqr5aefs" path="res://Scripts/GameAssets/Gameplay/NoteSystem/elements_input.gd" id="9_k08b8"]
 [ext_resource type="Script" uid="uid://b0fwic40slwre" path="res://Scripts/GameAssets/Gameplay/event_trigger.gd" id="10_kex2i"]
+[ext_resource type="Script" uid="uid://c0etxxeijv0qt" path="res://Scripts/GameAssets/Gameplay/countdown_control.gd" id="11_kex2i"]
 [ext_resource type="Script" uid="uid://ba4jb4xbatiil" path="res://Scripts/Global/DiscordRPC/DiscordInfo.gd" id="13_2q3pv"]
+[ext_resource type="AudioStream" uid="uid://bbdjs4n1uecoq" path="res://Assets/Audio/Sounds/countdownReady.wav" id="13_8i3nd"]
 [ext_resource type="AudioStream" uid="uid://btqlvlxwpq41v" path="res://Assets/Audio/Sounds/hitSound.wav" id="13_bdkql"]
 [ext_resource type="Script" uid="uid://chgqgqyqyjn6x" path="res://Scripts/GameAssets/Sounds/Gameplay/note_hit_sounds.gd" id="14_bdkql"]
+[ext_resource type="AudioStream" uid="uid://df6aquyufhnnu" path="res://Assets/Audio/Sounds/countdownGet.wav" id="14_odt37"]
+[ext_resource type="AudioStream" uid="uid://dc0ml3vf1xad7" path="res://Assets/Audio/Sounds/countdownSet.wav" id="14_upciu"]
+[ext_resource type="AudioStream" uid="uid://btskie7ogn7bt" path="res://Assets/Audio/Sounds/countdownGo.wav" id="15_odt37"]
 [ext_resource type="AudioStream" uid="uid://cl4g8w1kjxghg" path="res://Assets/Audio/Sounds/hitHoldSound.wav" id="15_rjkny"]
 [ext_resource type="Script" uid="uid://cvot631wm2ebs" path="res://Scripts/GameAssets/Sounds/Gameplay/note_hold_hit_sound.gd" id="16_qjike"]
 [ext_resource type="AudioStream" uid="uid://b571xp0ne0kfa" path="res://Assets/Audio/Sounds/Miss.wav" id="17_j1tg1"]
@@ -42,10 +47,12 @@ shader_parameter/mask = ExtResource("9_iwlib")
 
 [node name="Gameplay" type="Node2D"]
 script = ExtResource("1_rvoja")
-debugProjectPath = "res://Assets/Audio/Songs/Thigo gay.frzp"
+debugProjectPath = "res://Assets/Audio/Songs/Creating song.frzp"
 debugDiff = "normal"
 discInfo = SubResource("Resource_r772e")
 metadata/_edit_horizontal_guides_ = []
+
+[node name="Conductor" parent="." instance=ExtResource("2_57ly5")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(640, 360)
@@ -76,6 +83,29 @@ elementControl = NodePath("../ElementControl")
 script = ExtResource("10_kex2i")
 gameplay = NodePath("..")
 
+[node name="CountdownControl" type="Node" parent="."]
+script = ExtResource("11_kex2i")
+
+[node name="CountdownReady" type="AudioStreamPlayer" parent="CountdownControl"]
+stream = ExtResource("13_8i3nd")
+max_polyphony = 4
+bus = &"Sound Effects"
+
+[node name="CountdownGet" type="AudioStreamPlayer" parent="CountdownControl"]
+stream = ExtResource("14_odt37")
+max_polyphony = 4
+bus = &"Sound Effects"
+
+[node name="CountdownSet" type="AudioStreamPlayer" parent="CountdownControl"]
+stream = ExtResource("14_upciu")
+max_polyphony = 4
+bus = &"Sound Effects"
+
+[node name="CountdownGo" type="AudioStreamPlayer" parent="CountdownControl"]
+stream = ExtResource("15_odt37")
+max_polyphony = 4
+bus = &"Sound Effects"
+
 [node name="player" parent="." node_paths=PackedStringArray("conductor") instance=ExtResource("2_qsmea")]
 position = Vector2(134.96, 630)
 conductor = NodePath("../Conductor")
@@ -98,21 +128,18 @@ anchor_top = 0.0
 anchor_right = 0.5
 anchor_bottom = 0.0
 offset_left = -500.0
-offset_top = 20.0
+offset_top = 40.0
 offset_right = -300.0
-offset_bottom = 26.0
+offset_bottom = 46.0
 
 [node name="ComboCounter" parent="UIGrp" instance=ExtResource("8_orr68")]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_top = -180.0
-offset_bottom = -180.0
+offset_top = 172.0
+offset_bottom = 172.0
 grow_horizontal = 2
-grow_vertical = 2
 
 [node name="WinScreen" type="CanvasLayer" parent="."]
 visible = false
@@ -201,8 +228,6 @@ text = "GAME OVER
 Press ENTER to restart"
 horizontal_alignment = 1
 
-[node name="Conductor" parent="." instance=ExtResource("2_57ly5")]
-
 [node name="Audio" type="Node" parent="."]
 
 [node name="NoteHitSounds" type="AudioStreamPlayer" parent="Audio"]
@@ -219,6 +244,7 @@ script = ExtResource("16_qjike")
 stream = ExtResource("17_j1tg1")
 pitch_scale = 1.2
 
-[connection signal="hurt" from="player" to="." method="_on_player_hurt"]
-[connection signal="pause" from="CanvasLayer/pauseMenu" to="." method="_on_pause_menu_pause"]
 [connection signal="beatHit" from="Conductor" to="." method="_on_conductor_beat_hit"]
+[connection signal="finishedCountdown" from="CountdownControl" to="." method="_on_countdown_control_finished_countdown"]
+[connection signal="finishedCountdown" from="CountdownControl" to="UIGrp/ComboCounter" method="_on_countdown_control_finished_countdown"]
+[connection signal="hurt" from="player" to="." method="_on_player_hurt"]

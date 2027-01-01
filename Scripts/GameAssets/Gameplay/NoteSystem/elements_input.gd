@@ -14,7 +14,7 @@ var justReleased = []
 var beingProcessed = [null, null]
 var beingHold = [null, null]
 
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	setInput()
 	checkNoteHit()
 	processNoteHold()
@@ -22,7 +22,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	#Do this on the player itself, wait a minuto brother, will mudar this crap lol
 	gameplay.playerInputAnimation(justPressed.find(not null))
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	for holdNote in beingHold:
 		if holdNote != null:
 			updateHoldHit(holdNote)

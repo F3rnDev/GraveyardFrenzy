@@ -1,7 +1,7 @@
 extends TextureProgressBar
 
 @onready var skeletonSpr = $skeleton
-@onready var bopAnim = $AnimationPlayer
+@onready var anim = $AnimationPlayer
 
 @onready var startPos = $skeleton.position
 @onready var endPos = $flag.position
@@ -11,6 +11,12 @@ extends TextureProgressBar
 
 func _ready() -> void:
 	setSongUIData(100.0, 0)
+	
+	visible = false
+
+func appear():
+	visible = true
+	anim.play("Appear")
 
 func setSongTime(maxTime):
 	max_value = maxTime
@@ -22,8 +28,8 @@ func updateSongTime(time):
 	skeletonSpr.position = startPos.lerp(endPos, progress)
 
 func playBob():
-	bopAnim.stop()
-	bopAnim.play("normalBop")
+	anim.stop()
+	anim.play("normalBop")
 
 func setSongUIData(acc:float, misses:int):
 	updateAcc(acc)

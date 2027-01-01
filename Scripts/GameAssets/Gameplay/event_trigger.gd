@@ -3,8 +3,13 @@ extends Node
 @export_category("Dependencies")
 @export var gameplay:GameplayScene
 
+@onready var countdownControl: Node = $"../CountdownControl"
+
+
 var chartRef:Chart = null
 var untriggeredEvents:Array[ChartEvent] = []
+
+var triggeredCountdowns:Array[ChartEvent] = []
 
 func setEventsToTrigger(chart:Chart):
 	chartRef = chart
@@ -16,7 +21,7 @@ func setEventsToTrigger(chart:Chart):
 		return a.position < b.position
 	)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if chartRef == null or untriggeredEvents.is_empty():
 		return
 	
@@ -24,10 +29,20 @@ func _physics_process(delta: float) -> void:
 
 func checkEvents():
 	var curSongTime = gameplay.conductor.songPos
+	var lookahead = gameplay.conductor.crochet * countdownControl.totalSteps
 	
+	#Check for countdowns (setSectionOnly)
+	for event:ChartEvent in untriggeredEvents:
+		if event.position > curSongTime + lookahead:
+			break
+		
+		if event.eventType == ChartEvent.Types.SetSection and event not in triggeredCountdowns:
+			countdownControl.setCountdown(false, event.position)
+			triggeredCountdowns.append(event)
+	
+	#Check trigger events
 	while not untriggeredEvents.is_empty():
 		var event:ChartEvent = untriggeredEvents[0]
-		
 		if event.position <= curSongTime:
 			untriggeredEvents.pop_front()
 			triggerEvent(event)

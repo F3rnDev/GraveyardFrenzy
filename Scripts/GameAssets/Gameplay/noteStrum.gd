@@ -9,16 +9,19 @@ enum notePress {StrumUp, StrumDown}
 signal notePressed(note)
 signal noteReleased(note)
 
+func _ready():
+	for curNote in notePress:
+		get_node(curNote).play("idle")
+		get_node(curNote).frame = 1
+	
+	#PLACEHOLDER, Testing the start song
+	visible = false
+
 func setDebug(active):
 	judment.editor_only = !active
 
 func getStrumDownYPosLocal():
 	return strumDown.position.y
-
-func _ready():
-	for curNote in notePress:
-		get_node(curNote).play("idle")
-		get_node(curNote).frame = 1
 
 func _input(event):
 	for curNote in notePress:

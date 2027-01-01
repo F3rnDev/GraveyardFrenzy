@@ -1,64 +1,192 @@
-[gd_scene load_steps=28 format=3 uid="uid://b52w718lkr44x"]
+[gd_scene load_steps=72 format=3 uid="uid://b52w718lkr44x"]
 
-[ext_resource type="Texture2D" uid="uid://dvuvserywq10j" path="res://Assets/Images/UI Images/Gameplay/comboBG.png" id="1_bdtso"]
-[ext_resource type="Script" uid="uid://cb3eper42xmt1" path="res://Scripts/GameAssets/Gameplay/combo_counter.gd" id="1_oxo8g"]
+[ext_resource type="Script" uid="uid://cvvpdj4g1nkl0" path="res://Scripts/GameAssets/Gameplay/combo_counter_NEW.gd" id="1_36tvr"]
 [ext_resource type="FontFile" uid="uid://d4kb6nf34gjix" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="2_bdtso"]
+[ext_resource type="Texture2D" uid="uid://bvulqbnqr5m0y" path="res://Assets/Images/UI Images/Gameplay/comboBG-NEW.png" id="3_36tvr"]
 [ext_resource type="Texture2D" uid="uid://bn8mqi7pd6kqc" path="res://Assets/Images/Particles/particleHoldPerfect.png" id="4_36tvr"]
+[ext_resource type="Theme" uid="uid://cyb8ixl8b0jtt" path="res://Assets/GameTheme.tres" id="5_3nwfc"]
 
 [sub_resource type="Curve" id="Curve_36tvr"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.504732, 1), 0.0, 0.0, 0, 0, Vector2(0.9653, 0), 0.0, 0.0, 0, 0]
-point_count = 3
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.751908, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_3nwfc"]
 curve = SubResource("Curve_36tvr")
 
+[sub_resource type="Curve" id="Curve_8wj7o"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.110687, 1), 0.0, 0.0, 0, 0, Vector2(0.721374, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2512), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_xpndr"]
+curve = SubResource("Curve_8wj7o")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xpndr"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 50.0
-direction = Vector3(0, 0, 0)
-spread = 180.0
-initial_velocity_min = 70.42
-initial_velocity_max = 202.81
+emission_sphere_radius = 40.0
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 100.0
+radial_velocity_min = -2.23517e-05
+radial_velocity_max = 50.0
+radial_velocity_curve = SubResource("CurveTexture_3nwfc")
 scale_min = 3.0
 scale_max = 5.0
-scale_curve = SubResource("CurveTexture_3nwfc")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xpndr"]
-atlas = ExtResource("1_bdtso")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_76l1e"]
-atlas = ExtResource("1_bdtso")
-region = Rect2(33, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4jv4a"]
-atlas = ExtResource("1_bdtso")
-region = Rect2(66, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rbkds"]
-atlas = ExtResource("1_bdtso")
-region = Rect2(99, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8wj7o"]
-atlas = ExtResource("1_bdtso")
-region = Rect2(99, 33, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oxo8g"]
-atlas = ExtResource("1_bdtso")
-region = Rect2(0, 33, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_36tvr"]
-atlas = ExtResource("1_bdtso")
-region = Rect2(33, 33, 32, 32)
+scale_curve = SubResource("CurveTexture_xpndr")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3nwfc"]
-atlas = ExtResource("1_bdtso")
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8wj7o"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpndr"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(66, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76l1e"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36tvr"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jv4a"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbkds"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tvio"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(66, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8ev7"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dojgc"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0iyb"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4b0e"]
+atlas = ExtResource("3_36tvr")
 region = Rect2(66, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_caccp"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 33, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8djlq"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqbtl"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkdld"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mav7"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(66, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3r6ug"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlv6v"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nihdr"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(66, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jf5tx"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81lc5"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 132, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mfg8"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 132, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_at0g7"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 132, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn00l"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 132, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdwje"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxaju"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(66, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ljwo"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 99, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgawp"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(66, 132, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt6js"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 132, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nork"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 165, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0y2p"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 165, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykhri"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7qic"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(66, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyjjx"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 66, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxax5"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 99, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bdtso"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3nwfc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8wj7o")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xpndr")
 }, {
@@ -66,446 +194,565 @@ animations = [{
 "texture": SubResource("AtlasTexture_76l1e")
 }, {
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_36tvr")
+}],
+"loop": false,
+"name": &"NormalAppear",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_4jv4a")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rbkds")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tvio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8ev7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dojgc")
 }],
 "loop": false,
-"name": &"RunnerTrans",
+"name": &"NormalDisappear",
 "speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8wj7o")
+"texture": SubResource("AtlasTexture_w0iyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4b0e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_caccp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8djlq")
+}],
+"loop": true,
+"name": &"NormalIdle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqbtl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkdld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mav7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3r6ug")
 }],
 "loop": false,
-"name": &"Rythm",
+"name": &"NormalTransition",
 "speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_oxo8g")
+"texture": SubResource("AtlasTexture_jlv6v")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_36tvr")
+"texture": SubResource("AtlasTexture_nihdr")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3nwfc")
+"texture": SubResource("AtlasTexture_jf5tx")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8wj7o")
+"texture": SubResource("AtlasTexture_81lc5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mfg8")
 }],
 "loop": false,
-"name": &"RythmTrans",
+"name": &"RunnerAppear",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_at0g7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kn00l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdwje")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxaju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ljwo")
+}],
+"loop": false,
+"name": &"RunnerDisappear",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgawp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rt6js")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0nork")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0y2p")
+}],
+"loop": true,
+"name": &"RunnerIdle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykhri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7qic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oyjjx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxax5")
+}],
+"loop": false,
+"name": &"RunnerTransition",
 "speed": 12.0
 }]
 
-[sub_resource type="Animation" id="Animation_36tvr"]
+[sub_resource type="Animation" id="Animation_3nwfc"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Background/ComboValue:scale")
+tracks/0/path = NodePath("Background/ComboInfo:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1, 1)]
+"values": [Vector2(0.2, 0.2)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Background/ComboLabel:scale")
+tracks/1/path = NodePath("Background/ComboInfo:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1, 1)]
+"values": [Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Background/ComboValue:position")
+tracks/2/path = NodePath("Background/ComboInfo:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-8, -8)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Background/ComboLabel:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-20, 2)]
-}
-
-[sub_resource type="Animation" id="Animation_oxo8g"]
-resource_name = "changeValue"
-length = 0.15
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Background/ComboValue:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
-"transitions": PackedFloat32Array(0.25, 0.210224, 0.164939, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(0.8, 1), Vector2(1.1, 0.8), Vector2(1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Background/ComboLabel:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
-"transitions": PackedFloat32Array(0.25, 0.210224, 0.164939, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(0.8, 1), Vector2(1.1, 0.8), Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Background/ComboValue:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-8, -8)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Background/ComboLabel:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-20, 2)]
-}
-
-[sub_resource type="Animation" id="Animation_0tvio"]
-resource_name = "changeValueRunner"
-length = 0.15
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Background/ComboValue:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
-"transitions": PackedFloat32Array(0.25, 0.210224, 0.164939, 1),
-"update": 0,
-"values": [Vector2(0.8, 0.8), Vector2(0.6, 0.8), Vector2(0.7, 0.6), Vector2(0.8, 0.8)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Background/ComboLabel:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
-"transitions": PackedFloat32Array(0.25, 0.210224, 0.164939, 1),
-"update": 0,
-"values": [Vector2(0.8, 0.8), Vector2(0.6, 0.8), Vector2(0.7, 0.6), Vector2(0.8, 0.8)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Background/ComboValue:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(4, 4)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Background/ComboLabel:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-7, 12)]
-}
-
-[sub_resource type="Animation" id="Animation_4jv4a"]
-resource_name = "runnerToRythm"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Background/ComboValue:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.25, 1),
-"update": 0,
-"values": [Vector2(4, 4), Vector2(-8, -8)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Background/ComboLabel:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.25, 0.25),
-"update": 0,
-"values": [Vector2(-7, 12), Vector2(-20, 2)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Background/ComboValue:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.210224, 1),
-"update": 0,
-"values": [Vector2(0.8, 0.8), Vector2(1, 1)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Background/ComboLabel:scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.210224, 1),
-"update": 0,
-"values": [Vector2(0.8, 0.8), Vector2(1, 1)]
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_76l1e"]
-resource_name = "rythmToRunner"
+resource_name = "hide"
 length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Background/ComboValue:position")
+tracks/0/path = NodePath("Background/ComboInfo:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.25, 1),
+"transitions": PackedFloat32Array(1.8025, 1),
 "update": 0,
-"values": [Vector2(-8, -8), Vector2(4, 4)]
+"values": [Vector2(0, 0), Vector2(0, 20)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Background/ComboLabel:position")
+tracks/1/path = NodePath("Background/ComboInfo:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.25, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_4jv4a"]
+resource_name = "show"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background/ComboInfo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.406127, 1),
 "update": 0,
-"values": [Vector2(-20, 2), Vector2(-7, 12)]
+"values": [Vector2(0, 20), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background/ComboInfo:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_36tvr"]
+resource_name = "updateValue"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background/ComboInfo:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(0.18, 0.15), Vector2(0.22, 0.25), Vector2(0.2, 0.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background/ComboInfo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Background/ComboValue:scale")
+tracks/2/path = NodePath("Background/ComboInfo:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.210224, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(0.8, 0.8)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Background/ComboLabel:scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.210224, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(0.8, 0.8)]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_36tvr"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3nwfc"]
 _data = {
-&"RESET": SubResource("Animation_36tvr"),
-&"changeValue": SubResource("Animation_oxo8g"),
-&"changeValueRunner": SubResource("Animation_0tvio"),
-&"runnerToRythm": SubResource("Animation_4jv4a"),
-&"rythmToRunner": SubResource("Animation_76l1e")
+&"RESET": SubResource("Animation_3nwfc"),
+&"hide": SubResource("Animation_76l1e"),
+&"show": SubResource("Animation_4jv4a"),
+&"updateValue": SubResource("Animation_36tvr")
 }
 
-[sub_resource type="Animation" id="Animation_8wj7o"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_es4dx"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(66, 198, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5sol"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 198, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb5h6"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 231, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yght"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 231, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7p68a"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 198, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_to7v6"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 198, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5d7du"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 165, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vasyb"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(66, 165, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62vsg"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(66, 165, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5tvu"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(99, 165, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_giicq"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(0, 198, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxqw8"]
+atlas = ExtResource("3_36tvr")
+region = Rect2(33, 198, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7p68a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_es4dx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5sol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb5h6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2yght")
+}],
+"loop": false,
+"name": &"disable",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7p68a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_to7v6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5d7du")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vasyb")
+}],
+"loop": false,
+"name": &"hide",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62vsg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5tvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_giicq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxqw8")
+}],
+"loop": false,
+"name": &"show",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_0tvio"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Background:scale")
+tracks/0/path = NodePath(".:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(5, 5)]
-}
-
-[sub_resource type="Animation" id="Animation_xpndr"]
-resource_name = "appear"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Background:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.4),
-"transitions": PackedFloat32Array(0.196146, 0.307786, 1),
-"update": 0,
-"values": [Vector2(0.1, 0.1), Vector2(6, 6), Vector2(5, 5)]
-}
-
-[sub_resource type="Animation" id="Animation_3nwfc"]
-resource_name = "bop"
-length = 0.4
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Background:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.4),
-"transitions": PackedFloat32Array(0.258816, 0.241484, 1),
-"update": 0,
-"values": [Vector2(5, 5), Vector2(5.5, 5.5), Vector2(5, 5)]
+"values": [Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_rbkds"]
-resource_name = "disappear"
+resource_name = "bop"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.2),
+"transitions": PackedFloat32Array(0.297302, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.3, 1.3), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x8ev7"]
+_data = {
+&"RESET": SubResource("Animation_0tvio"),
+&"bop": SubResource("Animation_rbkds")
+}
+
+[sub_resource type="Animation" id="Animation_xpndr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-20, -8)]
+}
+
+[sub_resource type="Animation" id="Animation_8wj7o"]
+resource_name = "show"
 length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Background:scale")
+tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.5),
-"transitions": PackedFloat32Array(0.196146, 1, 1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.25, 1),
 "update": 0,
-"values": [Vector2(5, 5), Vector2(6, 6), Vector2(0, 0)]
+"values": [Vector2(-20, -32), Vector2(-20, -8)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_8wj7o"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_76l1e"]
 _data = {
-&"RESET": SubResource("Animation_8wj7o"),
-&"appear": SubResource("Animation_xpndr"),
-&"bop": SubResource("Animation_3nwfc"),
-&"disappear": SubResource("Animation_rbkds")
+&"RESET": SubResource("Animation_xpndr"),
+&"show": SubResource("Animation_8wj7o")
 }
 
 [node name="ComboCounter" type="MarginContainer"]
-script = ExtResource("1_oxo8g")
+script = ExtResource("1_36tvr")
 
 [node name="sickParticles" type="GPUParticles2D" parent="."]
-amount = 26
+z_index = -1
+amount = 16
 texture = ExtResource("4_36tvr")
 process_material = SubResource("ParticleProcessMaterial_xpndr")
 
 [node name="Background" type="AnimatedSprite2D" parent="."]
+clip_children = 2
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_bdtso")
-animation = &"RythmTrans"
-frame = 3
-frame_progress = 1.0
+animation = &"RunnerIdle"
+frame_progress = 0.361771
 
-[node name="ComboValue" type="Label" parent="Background"]
+[node name="ComboInfo" type="Node2D" parent="Background"]
+scale = Vector2(0.2, 0.2)
+
+[node name="ComboValue" type="Label" parent="Background/ComboInfo"]
+custom_minimum_size = Vector2(32, 0)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -24.0
-offset_top = -24.0
-offset_right = -8.0
-offset_bottom = -16.0
+offset_left = -16.0
+offset_top = 17.0
+offset_right = 16.0
+offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(8, 4)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 2
+scale = Vector2(4, 4)
+pivot_offset = Vector2(16, 4)
 theme_override_fonts/font = ExtResource("2_bdtso")
 theme_override_font_sizes/font_size = 8
-text = "35"
+text = "1000"
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
 
-[node name="ComboLabel" type="Label" parent="Background"]
+[node name="ComboText" type="Label" parent="Background/ComboInfo"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.7
+offset_right = 20.0
+offset_bottom = -12.7
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+pivot_offset = Vector2(20, 4)
+theme_override_fonts/font = ExtResource("2_bdtso")
+theme_override_font_sizes/font_size = 8
+text = "Combo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ComboInfoAnim" type="AnimationPlayer" parent="Background/ComboInfo"]
+root_node = NodePath("../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_3nwfc")
+}
+
+[node name="RunnerIcon" type="AnimatedSprite2D" parent="Background"]
+visible = false
+sprite_frames = SubResource("SpriteFrames_7p68a")
+animation = &"disable"
+frame = 3
+frame_progress = 1.0
+
+[node name="RunIconAnim" type="AnimationPlayer" parent="Background/RunnerIcon"]
+libraries = {
+&"": SubResource("AnimationLibrary_x8ev7")
+}
+
+[node name="CountdownLabel" type="Label" parent="Background"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -36.0
-offset_top = -14.0
+offset_top = -24.0001
 offset_right = 4.0
-offset_bottom = -6.0
+offset_bottom = -7.24792e-05
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(20, 4)
+pivot_offset = Vector2(20, 12)
+theme = ExtResource("5_3nwfc")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("2_bdtso")
 theme_override_font_sizes/font_size = 8
-text = "Combo"
+text = "4"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="TextAnim" type="AnimationPlayer" parent="Background"]
-root_node = NodePath("../..")
+[node name="CountdownAnim" type="AnimationPlayer" parent="Background/CountdownLabel"]
 libraries = {
-&"": SubResource("AnimationLibrary_36tvr")
+&"": SubResource("AnimationLibrary_76l1e")
 }
 
-[node name="bopAnim" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_8wj7o")
-}
-
-[connection signal="animation_finished" from="bopAnim" to="." method="_on_bop_anim_animation_finished"]
+[connection signal="animation_finished" from="Background" to="." method="_on_background_animation_finished"]
+[connection signal="animation_finished" from="Background/RunnerIcon" to="." method="_on_runner_icon_animation_finished"]

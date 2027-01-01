@@ -26,8 +26,9 @@ var deadRotateTween:Tween
 
 ##SETUP
 func _ready():
-	sprite.play("Walk")
 	initPos = player.global_position
+	
+	player.visible = false
 	
 	setupAnimations()
 
@@ -54,7 +55,6 @@ func runnerRhythmTransition():
 	if player.is_on_floor():
 		if player.global_position.x >= initPos.x: sprite.play("Stop")
 		elif player.global_position.x < initPos.x: sprite.play("Run")
-		
 	else: sprite.play("transitionToRhythm")
 	
 	afterImageSpawner.setActive(true)
@@ -62,6 +62,8 @@ func runnerRhythmTransition():
 	await runninTransitionTween.finished
 	
 	afterImageSpawner.setActive(false)
+	if stateMachine.curState != PlayerStates.TRANSITION: return
+	
 	stateMachine.setState(PlayerStates.LAND)
 
 ##START PLAYER ANIMATIONS
@@ -200,3 +202,19 @@ func getRandomAnimation(animationArray:Array):
 
 	lastAnimIndex = index
 	return animationArray[index]
+
+#SCENE Start Animation
+func playStartAnimation():
+	sprite.play("Run")
+	
+	#Reset player position to outside the screen (Countdown)
+	player.global_position.x = -150.0
+	player.visible = true
+	
+	var animTime = player.conductor.crochet * 2.0
+	var tween = create_tween()
+	tween.tween_property(player, "global_position", initPos, animTime)
+	
+	await tween.finished
+	
+	stateMachine.setState(PlayerStates.LAND)

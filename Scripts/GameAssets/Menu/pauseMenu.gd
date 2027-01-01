@@ -14,7 +14,7 @@ var isMouse = false
 var normalBtn
 var hoverBtn
 
-signal pause()
+signal pause(isPaused:bool)
 
 func _ready():
 	$bg/Options.get_child(selected).grab_focus()
@@ -57,15 +57,11 @@ func menuInput(event):
 		menuAction()
 
 func pauseGame():
-	pause.emit()
 	paused = !paused
 	visible = paused
-	get_tree().paused = paused
 	
-	if(paused):
-		Engine.time_scale = 0
-	else:
-		Engine.time_scale = 1
+	get_tree().paused = paused
+	pause.emit(paused)
 
 func selectOption(select):
 	if !isMouse:

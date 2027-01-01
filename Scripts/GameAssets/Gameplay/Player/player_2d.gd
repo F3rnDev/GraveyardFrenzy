@@ -101,9 +101,10 @@ func setNoHitAnim(note, strumLine):
 func shouldBlockNoHit(note):
 	var sameNote = lastHitPress == note
 	var isFall = stateMachine.curState == PlayerStates.FALL
+	var isStart = stateMachine.curState == PlayerStates.START
 	var strumDownHit = is_on_floor() and note == 1
 	
-	return (sameNote or isFall or strumDownHit)
+	return (sameNote or isFall or strumDownHit or isStart)
 
 func setHitAnim(note, strumLine, hold=false):
 	curHitPress = note

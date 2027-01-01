@@ -106,7 +106,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 7.406)
 [node name="LevelFlag - Tutorial" parent="." node_paths=PackedStringArray("overworldRef") instance=ExtResource("4_8rcnt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.353005, 0.20397, 5.77628)
 overworldRef = NodePath("..")
-songPath = "res://Assets/Audio/Songs/Thigo gay.frzp"
+songPath = "res://Assets/Audio/Songs/Creating song.frzp"
 
 [node name="LevelFlag - Chicken" parent="." node_paths=PackedStringArray("overworldRef") instance=ExtResource("4_8rcnt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.64836, 0.20397, -2.36589)

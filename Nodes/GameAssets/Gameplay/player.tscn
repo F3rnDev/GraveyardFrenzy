@@ -46,6 +46,7 @@ script = ExtResource("6_wgerv")
 
 [node name="NoHitAndJumpSound" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("4_hwcms")
+max_polyphony = 4
 bus = &"Sound Effects"
 
 [node name="Stop" type="AudioStreamPlayer" parent="Audio"]
@@ -61,14 +62,14 @@ bus = &"Sound Effects"
 
 [node name="Hurt" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("7_lkxj8")
+volume_db = -5.0
 pitch_scale = 0.8
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -20)
 scale = Vector2(5, 5)
 sprite_frames = ExtResource("3_spgfq")
-animation = &"Walk"
-frame_progress = 0.31936
+animation = &"Attack01"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4.0625)

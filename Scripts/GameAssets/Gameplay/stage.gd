@@ -1,5 +1,8 @@
 extends Node2D
 
+@onready var groundTex: TextureRect = $ground/groundTexture
+@onready var bgTex: TextureRect = $bgTexture
+
 #debug control
 @export var debugStageData:StageData
 @export var debug:bool = false
@@ -10,6 +13,8 @@ var stageData:StageData
 var groundOffset := 0.0
 @export var groundSpeed := 5.0
 
+var canMove:bool = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if debug:
@@ -17,15 +22,24 @@ func _ready():
 		setStage()
 
 func _process(delta):
+	if !canMove: return
+	
 	groundOffset += groundSpeed * delta
-	$ground/groundTexture.material.set_shader_parameter("offset", groundOffset)
+	groundTex.material.set_shader_parameter("offset", groundOffset)
+
+func canMoveStage(can:bool):
+	canMove = can
+
+func setStageSpeed(bpm:float):
+	pass #do smart math to set the speed based on bpm
 
 func setStage():
 	if stageData.background != null:
-		$bgTexture.texture = stageData.background
+		bgTex.texture = stageData.background
 	
 	if stageData.ground != null:
-		$ground/groundTexture.texture = stageData.ground
+		groundTex.texture = stageData.ground
 
-func getStage(_stageKey): #this func will get the stage file and load. MAKE A STAGE FILE SYSTEM
+#this func will get the StageData information from the songData file
+func getStage(_stageKey):
 	pass
