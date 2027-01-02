@@ -25,8 +25,17 @@ func _physics_process(delta: float) -> void:
 
 #RemoveElement
 func removeCheck(element:GameElement):
+	if element is GameNote and element.elementRef.holdAmount > 0.0:
+		noteHoldRemoveCheck(element)
+		return
+	
 	if element.global_position.x < -1000.0:
 		queueNoteForRemoval(element)
+
+func noteHoldRemoveCheck(note:GameNote):
+	if note.getHoldEnd().global_position.x < -1000.0:
+		print("here")
+		queueNoteForRemoval(note)
 
 func queueNoteForRemoval(element):
 	elementsToRemove.append(element)

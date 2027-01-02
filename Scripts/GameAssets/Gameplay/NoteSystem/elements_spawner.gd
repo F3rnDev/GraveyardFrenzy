@@ -61,5 +61,5 @@ func spawnElement(element:ChartElement):
 		yPos += 10.0 #Put it on the ground
 		instance.setObstacleType("cactus")
 	
-	instance.setup(gameplay, element, xPos, yPos, 1.0, offsetX)
+	instance.setup(gameplay, element, xPos, yPos, gameplay.noteSpeed, offsetX)
 	gameplay.elementControl.addElement(instance)

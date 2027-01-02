@@ -47,6 +47,7 @@ shader_parameter/mask = ExtResource("9_iwlib")
 
 [node name="Gameplay" type="Node2D"]
 script = ExtResource("1_rvoja")
+noteSpeed = 5.0
 debugProjectPath = "res://Assets/Audio/Songs/Creating song.frzp"
 debugDiff = "normal"
 discInfo = SubResource("Resource_r772e")

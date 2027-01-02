@@ -22,6 +22,8 @@ func setDebug(active):
 
 #Set and Get hold
 func setHold(holdXPos:float):
+	holdXPos *= scrollSpeed
+	
 	var finalPos = Vector2(holdXPos / global_scale.x, position.y)
 	holdEnd.position = Vector2.RIGHT * finalPos
 	

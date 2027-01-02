@@ -44,7 +44,7 @@ class_name GameplayScene
 ## END
 
 @export_category("Gameplay")
-@export var objectBaseSize:float = 64.0 #Has to have the same value as the chart editor
+@export var pixelsPerSec:float = 512.0
 @export var noteSpeed:float = 1.0
 #Heal mechanic (PLACEHOLDER, CHANGE TS PLS)
 @export var healAmount = 20 #Amount off notes you need to hit after getting a heal
@@ -321,13 +321,12 @@ func calculateSongAccuracy(isHold = false):
 
 #SONG CALCULATIONS
 func getObjectPos(songXPos:float):
-	var xPos = ((songXPos / conductor.stepCrochet) * (objectBaseSize))
-	return xPos
+	return songXPos * pixelsPerSec
 
-func getObjectSongPos(objXPos:float) -> float:
-	var xPos = objXPos
-	var songPos = (xPos / objectBaseSize) * conductor.stepCrochet
-	return songPos
+#OLD
+#func getObjectPos(songXPos:float):
+	#var xPos = ((songXPos / conductor.stepCrochet) * (objectBaseSize))
+	#return xPos
 #END
 
 #END SONG

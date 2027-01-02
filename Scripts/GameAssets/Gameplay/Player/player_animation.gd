@@ -204,6 +204,7 @@ func getRandomAnimation(animationArray:Array):
 	return animationArray[index]
 
 #SCENE Start Animation
+#Set other startanimations in the future muahaha
 func playStartAnimation():
 	sprite.play("Run")
 	

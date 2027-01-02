@@ -9,6 +9,22 @@
 [ext_resource type="Texture2D" uid="uid://dsnjk15xrlw6t" path="res://Assets/Images/UI Images/Gameplay/songStatsBG.png" id="7_v2m68"]
 [ext_resource type="FontFile" uid="uid://d4kb6nf34gjix" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="8_72bd3"]
 
+[sub_resource type="Animation" id="Animation_72bd3"]
+resource_name = "Appear"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.420448, 1),
+"update": 0,
+"values": [Vector2(140, -110), Vector2(140, 40)]
+}
+
 [sub_resource type="Animation" id="Animation_v2m68"]
 length = 0.001
 tracks/0/type = "value"
@@ -86,22 +102,6 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_72bd3"]
-resource_name = "Appear"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.420448, 1),
-"update": 0,
-"values": [Vector2(140, -110), Vector2(140, 40)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_v2m68"]
